@@ -1,12 +1,19 @@
 {
   "name": "dylancaponi",
   "description": "Claude Code skills I share with friends",
-  "owner": { "name": "Dylan Caponi" },
+  "owner": {
+    "name": "Dylan Caponi"
+  },
   "plugins": [
     {
       "name": "yt-transcript",
       "source": "./plugins/yt-transcript",
       "description": "Get the transcript of any YouTube video, or search YouTube, from Claude Code"
+    },
+    {
+      "name": "video-analysis",
+      "source": "./plugins/video-analysis",
+      "description": "Let Claude use what is said and what is on screen in a video (text, charts, slides, demos) with Google Gemini"
     }
   ]
 }

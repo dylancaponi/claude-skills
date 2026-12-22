@@ -1,0 +1,8 @@
+{
+  "name": "video-analysis",
+  "version": "1.0.0",
+  "description": "Let Claude use what is said and what is on screen in a video (text, charts, slides, demos) by sending it to Google Gemini.",
+  "author": {
+    "name": "Dylan Caponi"
+  }
+}

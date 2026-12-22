@@ -13,3 +13,4 @@ Then install the skill you want:
 | Skill | What it does | Install |
 |---|---|---|
 | [yt-transcript](plugins/yt-transcript) | Gets the transcript of any YouTube video, or searches YouTube | `/plugin install yt-transcript@dylancaponi` |
+| [video-analysis](plugins/video-analysis) | Lets Claude use what is said and what is on screen in a video, including charts and slides. Needs a free Gemini API key, and Claude helps you get it | `/plugin install video-analysis@dylancaponi` |
