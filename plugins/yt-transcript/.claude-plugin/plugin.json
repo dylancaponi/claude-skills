@@ -1,0 +1,6 @@
+{
+  "name": "yt-transcript",
+  "description": "Get the transcript of any YouTube video, or search YouTube, from Claude Code",
+  "version": "1.0.0",
+  "author": { "name": "Dylan Caponi" }
+}

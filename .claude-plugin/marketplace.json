@@ -1,0 +1,12 @@
+{
+  "name": "dylancaponi",
+  "description": "Claude Code skills I share with friends",
+  "owner": { "name": "Dylan Caponi" },
+  "plugins": [
+    {
+      "name": "yt-transcript",
+      "source": "./plugins/yt-transcript",
+      "description": "Get the transcript of any YouTube video, or search YouTube, from Claude Code"
+    }
+  ]
+}
