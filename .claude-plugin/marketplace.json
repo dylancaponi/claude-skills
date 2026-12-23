@@ -14,6 +14,11 @@
       "name": "video-analysis",
       "source": "./plugins/video-analysis",
       "description": "Let Claude use what is said and what is on screen in a video (text, charts, slides, demos) with Google Gemini"
+    },
+    {
+      "name": "send-skill",
+      "source": "./plugins/send-skill",
+      "description": "Share your own Claude Code skills with friends, with a check for secrets and personal content first"
     }
   ]
 }
