@@ -198,7 +198,8 @@ def fetch(src: str, d: Path) -> tuple[Path, dict]:
         return p, {"title": p.name, "url": str(p), "duration": probe_duration(p)}
     info_p = d / "video.info.json"
     if not (find_video(d) and info_p.exists()):
-        if not shutil.which("yt-dlp"):
+        ytdlp = shutil.which("yt-dlp") or shutil.which(str(Path.home() / ".local" / "bin" / "yt-dlp"))
+        if not ytdlp:
             raise RuntimeError("yt-dlp is not installed; follow SETUP.md step 1 (local video files work without it)")
         if shutil.which("ffmpeg"):
             fmt = "bv*[height<=720][ext=mp4]+ba[ext=m4a]/bv*[height<=720]+ba/b[height<=720]/b"
@@ -206,7 +207,8 @@ def fetch(src: str, d: Path) -> tuple[Path, dict]:
             fmt = "b[height<=720]/b"
             log("note: ffmpeg is not installed; YouTube links usually need it (SETUP.md step 1)")
         d.mkdir(parents=True, exist_ok=True)
-        r = subprocess.run(["yt-dlp", "-q", "--no-warnings", "--no-progress", "--no-playlist", "-f", fmt,
+        # --ignore-config: a yt-dlp.conf in the current folder could run commands.
+        r = subprocess.run([ytdlp, "--ignore-config", "-q", "--no-warnings", "--no-progress", "--no-playlist", "-f", fmt,
                             "--merge-output-format", "mp4", "--write-info-json",
                             "-o", str(d / "video.%(ext)s"), "--", src], capture_output=True, text=True)
         if r.returncode or not find_video(d):

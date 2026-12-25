@@ -56,12 +56,15 @@ exact words, (4) what the friend must set up. Ask for approval to publish to the
 
 ## 5. Publish (only after approval)
 
-1. Copy the approved files to `<repo_dir>/plugins/<name>/`. Add or update the entry in `.claude-plugin/marketplace.json`
+1. On an update, delete `<repo_dir>/plugins/<name>/` first, so removed files do not stay. Old versions remain in the
+   public git history: if a removed file was sensitive, tell the user. Copy the approved files to `<repo_dir>/plugins/<name>/`. Add or update the entry in `.claude-plugin/marketplace.json`
    (`name`, `source` "./plugins/<name>", `description`). The entry name must equal the plugin.json name. On an update, raise
    `version`, or friends do not get it.
 2. Scan the whole repo, and run `claude plugin validate <repo_dir>`.
 3. Check that `git config user.email` is the user's GitHub noreply address, and that `git status` shows only this skill.
-   Commit and push. The scan does not read git history: if a secret was ever committed, do not push that history.
+   Commit. The scan does not read git history, so before the push run `git fetch` and `git log --stat origin/main..HEAD`
+   (first publish: `git log --stat`). It must show only the commit you just made, with only the approved files. If not,
+   stop and tell the user. Then push.
 4. Test the install from GitHub in a throwaway config, in one Bash call:
 
 ```bash
@@ -84,7 +87,8 @@ wording. Send one message at a time, in order.
 ## Setup (first time only)
 
 1. Check for `git`, `gh` and `gitleaks`. Offer to install what is missing (Mac: `brew install gh gitleaks`; Windows:
-   `winget install GitHub.cli Gitleaks.Gitleaks`; Linux: the system package manager).
+   `winget install GitHub.cli Gitleaks.Gitleaks`; Linux: `gh` from the package manager, `gitleaks` from
+   https://github.com/gitleaks/gitleaks/releases because the apt version is too old).
 2. If `gh auth status` fails, the user runs `gh auth login` and signs in personally. No GitHub account: they make one at
    https://github.com/signup
 3. Ask which public author name to use, and where to keep the repo folder. Then run:
@@ -95,6 +99,7 @@ python3 "${CLAUDE_SKILL_DIR}/scripts/scan.py" --init --author "NAME" --repo GITH
 4. The user opens `~/.config/send-skill/personal-patterns.txt` and adds their own private strings: phone, street, employer,
    names. Offer to add them if they prefer. This file stays on their computer.
 5. Create `.claude-plugin/marketplace.json` in the repo folder with `name` (the GitHub user name, lowercase), `owner.name`
-   and an empty `plugins` list, plus a `.gitignore` for `.env` and caches. Run `git init -b main`, and set the noreply
-   address for this repo only: `git config user.email USER@users.noreply.github.com`.
+   and an empty `plugins` list, plus a `.gitignore` for `.env` and caches. Run `git init -b main`, and set the public
+   name and noreply address for this repo only: `git config user.name "NAME"` and
+   `git config user.email USER@users.noreply.github.com`.
 6. Create the public GitHub repo with `gh repo create` at the first publish, after the user approves it.

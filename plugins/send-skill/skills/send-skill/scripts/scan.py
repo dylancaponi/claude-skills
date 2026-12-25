@@ -38,7 +38,7 @@ GENERIC = [
     ("block", "Google project number", r"projects/\d{9,}|(?i:project)[^\n]{0,25}?\b\d{11,13}\b|\b\d{10,}-\w{20,}\.apps\.googleusercontent", True),
     ("block", "email", r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+", True),
     ("block", "phone number", r"(?<![\w.])(?:\+\d{10,15}|(?:\+?1[ .-]?)?(?:\(\d{3}\) ?|\d{3}[ .-])\d{3}[ .-]\d{4})(?![\w-])", True),
-    ("block", "home folder path", r"/(?:Users|home)/(?!you\b|yourname\b|username\b|name\b|me\b|Shared\b|[<$*{])[\w.-]+[^\s\"'`)]*", False),
+    ("block", "home folder path", r"[/\\]+(?:Users|home)[/\\]+(?!you\b|yourname\b|username\b|name\b|me\b|Shared\b|[<$*{])[\w.-]+[^\s\"'`)]*", False),
     ("warn", "path outside the plugin", r"(?:~|\$HOME|\$\{HOME\})/(?:\.claude/skills|code|src|Projects|Desktop|Documents|Downloads)\b[^\s\"'`)]*", False),
     ("warn", "private network address", r"\b(?:192\.168|10\.\d+|172\.(?:1[6-9]|2\d|3[01]))\.\d+(?:\.\d+)?\b", False),
     ("warn", "1Password mention", r"\b1Password\b", False),
@@ -110,11 +110,13 @@ def init(argv):
         print(f"Kept your existing {PERSONAL}")
     else:
         name, u = re.escape(a.author), re.escape(user)
+        words = [w for w in a.author.split() if len(w) > 2]
+        names = "|".join(map(re.escape, words + ["".join(a.author.split())])) if words else name
         rows = [("allow", "public GitHub links", rf"(?:github\.com|githubusercontent\.com)/{u}\b"),
                 ("allow", "public repo", rf"\b{re.escape(a.repo)}\b"),
                 ("allow", "marketplace name", rf"[\w-]*@{u}(?![\w-]|\.\w)"),
                 ("allow-manifest", "author name", rf'"name"\s*:\s*"(?:{name}|{u})"'),
-                ("block", "your name", "|".join(re.escape(w) for w in a.author.split() if len(w) > 2) or name)]
+                ("block", "your name", rf"(?<![a-z])(?:{names})(?![a-z])")]
         login = Path.home().name
         if len(login) > 2:
             rows.append(("block", "your computer login", rf"\b{re.escape(login)}\b"))

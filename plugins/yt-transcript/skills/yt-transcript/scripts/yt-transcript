@@ -42,7 +42,8 @@ def find_ytdlp():
 
 
 def run_ytdlp(ytdlp, args):
-    result = subprocess.run([ytdlp] + args, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+    # --ignore-config: a yt-dlp.conf in the current folder could run commands.
+    result = subprocess.run([ytdlp, "--ignore-config"] + args, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                             encoding="utf-8", errors="replace")
     errors = [l for l in result.stderr.splitlines() if l.startswith("ERROR:")]
     if result.returncode != 0 or errors:

@@ -1,6 +1,6 @@
 {
   "name": "send-skill",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Share your own Claude Code skills with friends: makes a clean copy, checks it for secrets and personal content, publishes it to your GitHub, and writes the text to send",
   "author": { "name": "Dylan Caponi" }
 }
